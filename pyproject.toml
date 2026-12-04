@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytrade"
+description = "A systematic trading framework."
+authors = [{ name = "Jack Dry" }]
+dependencies = [
+    "matplotlib",
+    "cvxpy",
+    "ecos",
+    "websockets",
+    "requests",
+    "tomli",
+    "retry",
+    "psycopg2-binary",
+    "numpy",
+    "pandas",
+    "scipy",
+    "sqlalchemy",
+    "scikit-learn",
+    "arcticdb",
+    "seaborn",
+    "pytest",
+    "tabulate",
+    "tqdm",
+    "aiohttp",
+    "networkx",
+    "selenium",
+    "xvfbwrapper",
+    "dill",
+    "regex",
+    "statsmodels",
+    "curl_cffi",
+    "ipython",
+    "s3fs",
+    "beautifulsoup4",
+    "jsmin",
+    "nltk",
+    "pycryptodome",
+    "secretstorage",
+    "pandas_market_calendars",
+    "unidecode",
+    "lxml",
+    "arelle-release",
+    "edgartools",
+    "valkey",
+    "seleniumbase",
+    "msal",
+    "boto3",
+    "redis",
+    "memray"
+]
+dynamic = ["version"]
+
+[project.scripts]
+pt = "pytrade.cli.cli:main"
+
+#[tool.setuptools]
+#packages = ["pytrade"]
+
+[tool.setuptools.packages]
+find = { }  # Scan the project directory with the default parameters
+
+[tool.setuptools.dynamic]
+version = { file = "VERSION.txt" }
+
+[tool.ruff]
+ignore = ["F403", "E741", "E722", "F401", "E402", "E743", "E731"]
