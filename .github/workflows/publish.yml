@@ -40,9 +40,9 @@ jobs:
 
       - name: Stamp a unique build version
         run: |
-          # Azure Artifacts versions are immutable and cannot carry a "+local" label,
-          # so each build is a post-release of the version in VERSION.txt.
-          VERSION="$(tr -d '[:space:]' < VERSION.txt).post$(date -u +%Y%m%d%H%M%S)"
+          # Same format as the old GitLab pipeline:
+          # <VERSION.txt>+<UTC timestamp>.<short commit>, e.g. 0.1.0+20261204172723.48614cf1
+          VERSION="$(tr -d '[:space:]' < VERSION.txt)+$(date -u +%Y%m%d%H%M%S).${GITHUB_SHA::8}"
           echo "$VERSION" > VERSION.txt
           echo "PACKAGE_VERSION=$VERSION" >> "$GITHUB_ENV"
 
