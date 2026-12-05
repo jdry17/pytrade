@@ -7,28 +7,33 @@ on:
 permissions:
   contents: read
 
+# Both jobs run inside the platform base image (Python 3.14 with pinned packages),
+# pulled from the private registry acrfpprism with the ACR_USERNAME and ACR_PASSWORD
+# repository secrets. Workflows that call this one must pass `secrets: inherit`.
 jobs:
   ruff:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    container:
+      image: acrfpprism.azurecr.io/platform:env-2026.1
+      credentials:
+        username: ${{ secrets.ACR_USERNAME }}
+        password: ${{ secrets.ACR_PASSWORD }}
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - run: python -m pip install ruff==0.15.11
       - run: ruff check .
 
   unit:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    container:
+      image: acrfpprism.azurecr.io/platform:env-2026.1
+      credentials:
+        username: ${{ secrets.ACR_USERNAME }}
+        password: ${{ secrets.ACR_PASSWORD }}
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: pyproject.toml
       - name: Install the package and its dependencies
         run: python -m pip install .
       - name: Run unit tests

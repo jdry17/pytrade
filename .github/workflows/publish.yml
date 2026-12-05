@@ -16,6 +16,7 @@ concurrency:
 jobs:
   tests:
     uses: ./.github/workflows/tests.yml
+    secrets: inherit # tests.yml needs the registry secrets to pull its base image
 
   publish:
     needs: tests
