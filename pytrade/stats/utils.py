@@ -55,7 +55,7 @@ def _pandas_cov_to_corr(cov: pd.DataFrame) -> pd.DataFrame:
     Correlation matrix.
     """
     corr = _numpy_cov_to_corr(pandas_to_numpy(cov))
-    return pd.DataFrame(np.row_stack(corr), index=cov.index, columns=cov.columns)
+    return pd.DataFrame(np.vstack(corr), index=cov.index, columns=cov.columns)
 
 
 def cov_to_corr(cov):
@@ -78,7 +78,7 @@ def _numpy_zero_non_diag(data: np.ndarray) -> np.ndarray:
 
 def _pandas_zero_non_diag(data: pd.DataFrame) -> pd.DataFrame:
     arr = _numpy_zero_non_diag(pandas_to_numpy(data))
-    return pd.DataFrame(np.row_stack(arr), index=data.index, columns=data.columns)
+    return pd.DataFrame(np.vstack(arr), index=data.index, columns=data.columns)
 
 
 def zero_non_diag(data):

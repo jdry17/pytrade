@@ -69,7 +69,7 @@ def _pandas_compute_pca_cov(returns: pd.DataFrame, num_factors: int,
     loadings, specific_var = _numpy_compute_pca_cov(returns.values, num_factors,
                                                     window_size)
 
-    loadings = pd.DataFrame(np.row_stack(loadings),
+    loadings = pd.DataFrame(np.vstack(loadings),
                             index=pd.MultiIndex.from_product(
                                 [times, range(num_factors)]),
                             columns=assets)

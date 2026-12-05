@@ -92,7 +92,7 @@ def test_numpy_compute_factor_beta(portfolio_weights, factor_portfolio_weights,
                 [0.5, 0.5],
                 [0.5, 0.5],
             ]), index=pd.RangeIndex(2)),
-            pd.DataFrame(np.row_stack(np.array([
+            pd.DataFrame(np.vstack(np.array([
                 [[0.09, 0.005],
                  [0.005, 0.09]],
                 [[0.09, 0.3 * 0.5 * 0.5],

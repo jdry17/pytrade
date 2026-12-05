@@ -166,7 +166,7 @@ def _pandas_compute_portfolio_cov(
         portfolio_weights = stack(portfolio_weights, names=["portfolio"])
     portfolio_cov = _numpy_compute_portfolio_cov(
         pandas_to_numpy(portfolio_weights), pandas_to_numpy(asset_cov))
-    return pd.DataFrame(np.row_stack(portfolio_cov),
+    return pd.DataFrame(np.vstack(portfolio_cov),
                         index=portfolio_weights.index,
                         columns=portfolio_weights.index.unique(1))
 
@@ -261,7 +261,7 @@ def _pandas_compute_portfolio_var(
     portfolio_var = _numpy_compute_portfolio_var(
         pandas_to_numpy(portfolio_weights), pandas_to_numpy(asset_cov))
     # flatten needed below since series data must be 1-dimensional
-    return pd.Series(np.row_stack(portfolio_var).flatten(),
+    return pd.Series(np.vstack(portfolio_var).flatten(),
                      index=portfolio_weights.index)
 
 
@@ -329,7 +329,7 @@ def _pandas_compute_portfolio_vol(
     portfolio_vol = _numpy_compute_portfolio_vol(
         pandas_to_numpy(portfolio_weights), pandas_to_numpy(asset_cov))
     # flatten needed below since series data must be 1-dimensional
-    return pd.Series(np.row_stack(portfolio_vol).flatten(),
+    return pd.Series(np.vstack(portfolio_vol).flatten(),
                      index=portfolio_weights.index)
 
 
@@ -395,7 +395,7 @@ def _pandas_compute_full_asset_cov(loadings: pd.DataFrame,
     asset_cov = _numpy_compute_full_asset_cov(
         pandas_to_numpy(loadings), pandas_to_numpy(factor_cov),
         pandas_to_numpy(specific_var))
-    return pd.DataFrame(np.row_stack(asset_cov),
+    return pd.DataFrame(np.vstack(asset_cov),
                         index=pd.MultiIndex.from_product([times, assets]),
                         columns=assets)
 
@@ -560,7 +560,7 @@ def _pandas_compute_asset_beta(
     beta_mat = _numpy_compute_asset_beta(
         pandas_to_numpy(portfolio_weights),
         pandas_to_numpy(asset_cov))
-    return pd.DataFrame(np.row_stack(beta_mat), index=portfolio_weights.index,
+    return pd.DataFrame(np.vstack(beta_mat), index=portfolio_weights.index,
                         columns=portfolio_weights.columns)
 
 
@@ -635,7 +635,7 @@ def _pandas_compute_factor_beta(
                                       pandas_to_numpy(factor_portfolio_weights),
                                       pandas_to_numpy(asset_cov))
     # return series to match _pandas_compute_portfolio_vol
-    return pd.Series(np.row_stack(beta).flatten(),
+    return pd.Series(np.vstack(beta).flatten(),
                      index=factor_portfolio_weights.index)
 
 
@@ -678,7 +678,7 @@ def _pandas_compute_factor_corr(
                                       pandas_to_numpy(factor_portfolio_weights),
                                       pandas_to_numpy(asset_cov))
     # return series to match _pandas_compute_portfolio_vol
-    return pd.Series(np.row_stack(corr).flatten(),
+    return pd.Series(np.vstack(corr).flatten(),
                      index=factor_portfolio_weights.index)
 
 

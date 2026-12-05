@@ -222,7 +222,7 @@ class HARCholeskyRiskModel:
             (len(times), len(tril[0])))
         asset_cov = np.einsum("tik,tjk->tij", asset_cov, asset_cov)
         asset_cov = pd.DataFrame(
-            np.row_stack(asset_cov), index=pd.MultiIndex.from_product(
+            np.vstack(asset_cov), index=pd.MultiIndex.from_product(
                 [times, self._valid_assets]), columns=self._valid_assets
         )
         return asset_cov.reindex(

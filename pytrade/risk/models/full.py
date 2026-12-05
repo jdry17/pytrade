@@ -94,7 +94,7 @@ def _pandas_compute_lwcc_cov(returns: pd.DataFrame, window_size: int = 100):
     assets = returns.columns
     cov = _numpy_compute_lwcc_cov(returns.values, window_size)
 
-    return pd.DataFrame(np.row_stack(cov),
+    return pd.DataFrame(np.vstack(cov),
                         index=pd.MultiIndex.from_product([times, assets]),
                         columns=assets)
 

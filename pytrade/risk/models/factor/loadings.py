@@ -147,12 +147,12 @@ def _pandas_fit_factor_loading_model(
     )
 
     factor_loadings = pd.DataFrame(
-        np.row_stack(mod.factor_loadings),
+        np.vstack(mod.factor_loadings),
         index=pd.MultiIndex.from_product([times, factors]),
         columns=assets,
     )
     pvalues = pd.DataFrame(
-        np.row_stack(mod.pvalues),
+        np.vstack(mod.pvalues),
         index=pd.MultiIndex.from_product([times, factors]),
         columns=assets,
     )

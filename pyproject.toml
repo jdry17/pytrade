@@ -9,7 +9,7 @@ authors = [{ name = "Jack Dry" }]
 dependencies = [
     "matplotlib",
     "cvxpy",
-    "ecos",
+    "ecos; sys_platform != 'win32'",
     "websockets",
     "requests",
     "tomli",
@@ -50,7 +50,7 @@ dependencies = [
     "msal",
     "boto3",
     "redis",
-    "memray"
+    "memray; sys_platform != 'win32'"
 ]
 dynamic = ["version"]
 

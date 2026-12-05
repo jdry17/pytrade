@@ -14,7 +14,6 @@ from typing import Optional, Callable
 from typing import Set
 from typing import Union, Iterable, Tuple, List
 
-import memray
 import networkx as nx
 from IPython.utils.capture import capture_output
 from matplotlib import pyplot as plt
@@ -24,10 +23,18 @@ from pytrade.utils.formatting import format_bytes
 from pytrade.utils.functions import partial, map_args_and_kwargs
 from pytrade.utils.random import generate_uid
 
+try:
+    import memray
+except ImportError:
+    # memray has no Windows build; only needed when profile_mem is enabled
+    memray = None
+
 logger = logging.getLogger(__name__)
 
-# suppress memray's native "correcting symbol" warnings; unrelated to our usage
-memray.set_log_level(logging.ERROR)
+if memray is not None:
+    # suppress memray's native "correcting symbol" warnings; unrelated to our
+    # usage
+    memray.set_log_level(logging.ERROR)
 
 
 def _profile_call(
@@ -44,6 +51,10 @@ def _profile_call(
     nothing in this repo consumes it beyond the log line it's printed in --
     see run()'s profile_mem, off by default for exactly this reason.
     """
+    if memray is None:
+        raise RuntimeError(
+            "profile_mem requires memray, which is not installed; memray is"
+            " only available on Linux and macOS")
     t0 = time.time()
     path = tempfile.mktemp(suffix=".bin")
     tracker = memray.Tracker(path)

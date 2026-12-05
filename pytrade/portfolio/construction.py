@@ -196,7 +196,7 @@ def _pandas_vol_scale(portfolio_weights: pd.DataFrame,
     portfolio_weights_arr = _numpy_vol_scale(pandas_to_numpy(portfolio_weights),
                                              pandas_to_numpy(asset_cov),
                                              pandas_to_numpy(target_vol))
-    return pd.DataFrame(np.row_stack(portfolio_weights_arr),
+    return pd.DataFrame(np.vstack(portfolio_weights_arr),
                         index=portfolio_weights.index,
                         columns=portfolio_weights.columns)
 
@@ -289,7 +289,7 @@ def _ignore_small_trades_pandas(positions: pd.DataFrame, asset_prices: pd.DataFr
     positions_adj = _ignore_small_trades_numpy(
         pandas_to_numpy(positions), pandas_to_numpy(asset_prices),
         min_trade_size)
-    return pd.DataFrame(np.row_stack(positions_adj), index=positions.index,
+    return pd.DataFrame(np.vstack(positions_adj), index=positions.index,
                         columns=positions.columns)
 
 
