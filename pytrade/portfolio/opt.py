@@ -738,7 +738,7 @@ def _numpy_single_period_markowitz_opt(
         Fee as percent of notional trade value. Can be used to model commission,
         bid/ask spread cost, etc.
     solver
-        Solver to use. If not set, CVXPY will choose whichever is most appropriate.
+        Solver to use. If not set, ECOS is used if installed, otherwise CLARABEL.
     kwargs
         Additional kwargs to pass to solver.
 
@@ -777,9 +777,11 @@ def _numpy_single_period_markowitz_opt(
     if max_short_pos_size is not None and np.any(max_short_pos_size < 0):
         raise ValueError("Max short pos sizes must be non-negative")
 
-    # use ECOS rather than CLARABEL as default since ECOS seems to be more stable
+    # use ECOS rather than CLARABEL as default since ECOS seems to be more stable;
+    # ECOS has no wheels for Windows on recent Python versions, so fall back to
+    # CLARABEL (which ships with CVXPY) if it isn't installed
     if solver is None:
-        solver = "ECOS"
+        solver = "ECOS" if "ECOS" in cp.installed_solvers() else "CLARABEL"
 
     if isinstance(asset_cov, np.ndarray):
         N = asset_cov.shape[0]
